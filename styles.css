@@ -60,7 +60,7 @@ header.topbar {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 0;
+  padding: 14px 24px;
 }
 
 .brand {
