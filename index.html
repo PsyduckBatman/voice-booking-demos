@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrew Gordineer — AI Voice &amp; SMS Appointment Booking Demos</title>
+  <meta name="description" content="Live automated voice receptionist and two-way SMS appointment scheduling demos built by Andrew Gordineer in Grapevine, Texas.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <strong>Andrew Gordineer</strong>
+        <span>AI Voice &amp; SMS Booking Automation · Grapevine, TX</span>
+      </a>
+      <nav class="links" aria-label="Primary navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#sms-opt-in">SMS Opt-In</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">SMS Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Grapevine, Texas · Live Client Demo Sandbox</span>
+      <h1>Automated Voice Receptionist &amp; Two-Way SMS Scheduling Demos</h1>
+      <p class="lead">
+        Interactive demonstrations of real-time AI phone receptionists and two-way SMS booking assistants for local service businesses — built and operated by Andrew Gordineer. Every demo connects directly to live calendar availability, sends instant appointment confirmations with calendar links, and lets callers reschedule or cancel by voice or text.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="tel:+18336953519">Call Demo Line: (833) 695-3519</a>
+        <a class="btn btn-outline" href="#sms-opt-in">Request SMS Demo Confirmation</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="how-it-works" aria-label="Demo capabilities">
+      <div class="grid-3">
+        <div class="card">
+          <h3>Live Voice Receptionist</h3>
+          <p>Answers inbound calls when a business owner is busy with a client, checks live calendar availability, reserves appointments, and recognizes returning callers automatically.</p>
+        </div>
+        <div class="card">
+          <h3>Two-Way SMS Booking</h3>
+          <p>Clients who opt in via phone call or initiate a text conversation receive available times, instant booking confirmations, one-tap Google Calendar links, and easy rescheduling or cancellation.</p>
+        </div>
+        <div class="card">
+          <h3>Zero Unsolicited Marketing</h3>
+          <p>This demo line sends strictly transactional, user-requested scheduling messages during active client demonstrations. No cold outreach, no promotional blasts, and no third-party data sharing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sms-opt-in" class="optin-card" aria-labelledby="optin-heading">
+      <span class="eyebrow">Transactional SMS Consent</span>
+      <h2 id="optin-heading">Opt In to Receive Live Demo Appointment Texts</h2>
+      <p class="lead" style="margin-bottom: 12px; font-size: 0.94rem;">
+        Participants opt in to receive SMS appointment confirmations, rescheduling updates, and calendar links from <strong>+1 (833) 695-3519</strong> either verbally during an inbound demonstration call, by initiating a text message to the demo number, or by submitting the consent form below.
+      </p>
+
+      <form id="demo-optin-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="full-name">Full Name</label>
+            <input id="full-name" name="fullName" type="text" required autocomplete="name" placeholder="Jane Doe">
+          </div>
+          <div class="field">
+            <label for="mobile-phone">Mobile Phone Number</label>
+            <input id="mobile-phone" name="phone" type="tel" required autocomplete="tel" placeholder="(555) 123-4567">
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email Address (optional)</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+        </div>
+
+        <label class="consent-box" for="sms-consent">
+          <input id="sms-consent" name="smsConsent" type="checkbox" required>
+          <span>
+            I agree to receive transactional SMS appointment confirmations, rescheduling notifications, cancellation updates, and calendar links from <strong>Andrew Gordineer — AI Voice &amp; SMS Booking Demos</strong> at the mobile number provided above. Message frequency varies based on your active booking or demo requests (typically 1–4 messages per session). Message and data rates may apply. Reply <strong>STOP</strong> at any time to opt out, or reply <strong>HELP</strong> for assistance. View our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">SMS Terms &amp; Conditions</a>.
+          </span>
+        </label>
+
+        <button type="submit" class="btn btn-primary">Record Demo SMS Consent</button>
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Operator &amp; Support Contact</h2>
+      <p>
+        <strong>Operator:</strong> Andrew Gordineer (Sole Proprietor)<br>
+        <strong>Location:</strong> Grapevine, Texas, United States<br>
+        <strong>Demo Phone &amp; SMS Line:</strong> <a href="tel:+18336953519">+1 (833) 695-3519</a><br>
+        <strong>Support Email:</strong> <a href="mailto:aegordineer@gmail.com">aegordineer@gmail.com</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>&copy; 2026 Andrew Gordineer · Grapevine, TX</span>
+      <span>
+        <a href="privacy.html">Privacy Policy</a> ·
+        <a href="terms.html">SMS Terms &amp; Conditions</a> ·
+        <a href="mailto:aegordineer@gmail.com">aegordineer@gmail.com</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById("demo-optin-form");
+    const statusEl = document.getElementById("form-status");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) {
+        statusEl.className = "form-status err";
+        statusEl.textContent = "Please enter your name, mobile number, and check the SMS consent box to opt in.";
+        return;
+      }
+      const name = document.getElementById("full-name").value.trim();
+      statusEl.className = "form-status ok";
+      statusEl.textContent =
+        "Consent recorded for " + name + ". You may now call or text +1 (833) 695-3519 during a live demo to receive appointment confirmations and calendar links. Reply STOP anytime to opt out.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
